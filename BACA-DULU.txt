@@ -1,0 +1,35 @@
+BUKU KAS RT - paket aplikasi HP (PWA) dengan cadangan Google Drive
+(c) 2026 Nugraha Rangga
+
+Isi paket: index.html, manifest.webmanifest, sw.js, folder icons.
+Aplikasi web yang bisa dipasang di HP (ikon di layar utama, layar penuh, jalan tanpa internet).
+Data tersimpan di HP. VERSI PRIVAT: daftar warga TIDAK ada di dalam paket (aman diunggah ke hosting publik). Isi daftar warga dari HP bendahara, lihat langkah 0. Pembukuan mulai Januari 2027.
+
+0. ISI DAFTAR WARGA (sekali saja, di HP bendahara)
+ - Buka file daftar-warga-94.txt (JANGAN diunggah ke hosting), salin seluruh isinya.
+ - Di aplikasi: Atur > Warga > Tambah warga > kolom "Tempel daftar warga" > tempel > tombol tambah.
+ - Nomor WhatsApp bisa diisi kemudian lewat "Isi nomor WhatsApp sekaligus".
+
+1. PASANG KE HP
+ - Unggah SELURUH isi folder ke hosting statis gratis berHTTPS (Netlify Drop, GitHub Pages, atau Cloudflare Pages).
+ - Buka alamatnya di Chrome HP > menu titik tiga > "Instal aplikasi". Bagikan alamat yang sama ke pengurus lain.
+ - Untuk file APK: tempel alamat itu di pwabuilder.com, pilih Android.
+
+2. HUBUNGKAN GOOGLE DRIVE (sekali saja, gratis)
+ a. Buka console.cloud.google.com, buat proyek baru.
+ b. APIs & Services > Library > aktifkan "Google Drive API".
+ c. APIs & Services > OAuth consent screen: pilih External, isi nama aplikasi dan email. Di bagian Test users, tambahkan email Google bendahara.
+ d. Credentials > Create credentials > OAuth client ID > Web application.
+    Authorized JavaScript origins: isi alamat hosting dari langkah 1 (tanpa garis miring di akhir).
+ e. Salin Client ID (berakhiran .apps.googleusercontent.com).
+ f. Di aplikasi: Pengaturan > Google Drive > tempel Client ID > "Masuk dengan Google".
+ Setelah itu data, kuitansi PDF, laporan PDF, bukti transfer, dan nota tersimpan otomatis ke folder "Buku Kas RT" di Drive.
+ Aplikasi hanya melihat berkas yang dibuatnya sendiri, bukan isi Drive lain.
+
+3. PINDAH / GANTI HP
+ Pasang aplikasi, isi Client ID, masuk dengan Google, lalu "Pulihkan dari Drive".
+
+CATATAN
+ - Login Google berlaku sekitar 1 jam; bila cadangan tertunda, tekan "Cadangkan sekarang" dan masuk lagi.
+ - Pakai satu HP utama untuk mencatat. Dua HP yang menyimpan bersamaan saling menimpa cadangan.
+ - Versi Claude dan versi HP punya data terpisah.
